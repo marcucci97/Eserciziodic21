@@ -76,8 +76,8 @@ public class SocioClub implements Certificato{
 					this.annoRilascio = annoRilascio;
 					ancora = false;
 				} else {
-					System.out.println("Anno di rilascio non valido!");
-					System.out.println("Inserisci l'anno di rilascio (MIN 2024/ MAX 2026): ");
+					System.out.println("Anno di rilascio non valido! (MIN 2024 MAX 2026)");
+					System.out.println("Inserisci l'anno di rilascio: ");
 					annoRilascio = N.nextInt();
 				}
 			} while(ancora);

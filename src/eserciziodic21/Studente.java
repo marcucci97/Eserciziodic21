@@ -5,22 +5,24 @@ public class Studente extends Persona implements Certificato {
 	
 	public Studente(String nome, String cognome, int annoDiNascita, int classe, char sezione, String matricola, int annoRilascio, String cognomeMedico) {
 		
-	super(nome, cognome, annoDiNascita);
+	super(nome, cognome);
 	setAnnoDiNascita(annoDiNascita);
 	setClasse(classe);
 	setSezione(sezione);
-	setMatricola(matricola);
+	creaMatricola();
 	setAnnoRilascio(annoRilascio);
 	setCognomeMedico(cognomeMedico);
+	
 	}
 	
 	public Studente() {}
 	
 	private int classe;
 	private char sezione;
-	private String matricola;
+	public String matricola;
 	private int annoRilascio;
 	private String cognomeMedico;
+	private static int contatore = 0;
 	
 	
 	Scanner S = new Scanner(System.in);
@@ -29,24 +31,22 @@ public class Studente extends Persona implements Certificato {
 	
 	//inizio incapsulamento
 	
-	@Override
 	public void setAnnoDiNascita(int annoDiNascita) {
 		//regola: minore di 2016, maggiore di 2010
 		boolean ancora = true;
 		
 		do {
-			if (annoDiNascita > 2010 && annoDiNascita < 2016) {
+			if (annoDiNascita >= 2017 && annoDiNascita <= 2022) {
 				this.annoDiNascita = annoDiNascita;
 				ancora = false;
 			} else {
-				System.out.println("Anno di nascita non valido!");
+				System.out.println("Anno di nascita non valido! (MIN 2017 MAX 2022)");
 				System.out.println("Inserisci l'anno di nascita: ");
 				annoDiNascita = N.nextInt();
 			}
 		} while(ancora);
 	}
 
-	@Override
 	public int getAnnoDiNascita() {
 		return annoDiNascita;
 	}
@@ -61,8 +61,8 @@ public class Studente extends Persona implements Certificato {
 				this.classe = classe;
 				ancora = false;
 			} else {
-				System.out.println("Classe inserita incorrettamente!");
-				System.out.println("Inserisci l'anno di frequetazione (1,2,3,4,5): ");
+				System.out.println("Classe inserita incorrettamente! (1,2,3,4,5)");
+				System.out.println("Inserisci la classe: ");
 				classe = N.nextInt();
 			}
 		} while(ancora);
@@ -82,12 +82,13 @@ public class Studente extends Persona implements Certificato {
 				case 'A':
 				case 'B':
 				case 'C':
+				case 'D':
 					this.sezione = sezione;
 					ancora = false;
 					break;
 				default:
-					System.out.println("Sezione inserita incorrettamente!");
-					System.out.println("Inserisci la sezione (A,B,C): ");
+					System.out.println("Sezione inserita incorrettamente! (A,B,C,D)");
+					System.out.println("Inserisci la sezione: ");
 					sezione = S.nextLine().toUpperCase().charAt(0);
 			}
 				
@@ -98,16 +99,25 @@ public class Studente extends Persona implements Certificato {
 		return sezione;
 	}
 	
-	public void setMatricola(String matricola) {
+	
+	public void creaMatricola() {
 		//regola: 6 caratteri composta dalle ultime due cifre dell'anno di nascita, da un numero progressivo di tre cifre e dalla sezione frequentata
 		//esempio: 18088B - (18)studente del 2018, (B)iscritto in sezione B, (088)88° come numero progressivo).
 		
-		//recuperare le ultime due cifre dell'anno di nascita
-		//recuperare la sezione di iscrizione
-		//recuperare l'indice di progressione ma con quale criterio?...
+		contatore++; // Aumenta di 1 per ogni nuovo studente creato
+
+		// Ultime due cifre dell'anno (es. 2018 -> 18)
+		int ultimeDueCifreAnno = this.annoDiNascita % 100;
+
+		// Formatta il contatore su 3 cifre con gli zeri davanti (es. 1 -> "001", 88 -> "088")
+		String progressivo = String.format("%03d", contatore);
+
+		// Unisce tutto: ultime 2 cifre + 3 cifre contatore + sezione
+		this.matricola = ultimeDueCifreAnno + progressivo + this.sezione;
 	}
 	
-	public String matricola() {
+	
+	public String getMatricola() {
 		return matricola;
 	}
 
@@ -121,8 +131,8 @@ public class Studente extends Persona implements Certificato {
 					this.annoRilascio = annoRilascio;
 					ancora = false;
 				} else {
-					System.out.println("Anno di rilascio non valido!");
-					System.out.println("Inserisci l'anno di rilascio (MIN 2024/ MAX 2026): ");
+					System.out.println("Anno di rilascio non valido! (MIN 2024 MAX 2026)");
+					System.out.println("Inserisci l'anno di rilascio: ");
 					annoRilascio = N.nextInt();
 				}
 			} while(ancora);

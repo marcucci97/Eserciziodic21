@@ -5,9 +5,9 @@ public class Docente extends Persona {
 	
 	public Docente(String nome, String cognome, int annoDiNascita, String materia) {
 		
-	super(nome, cognome, annoDiNascita);
+	super(nome, cognome);
 	setAnnoDiNascita(annoDiNascita);
-	setMateria(materia);
+	setMateria();
 	}
 	
 	public Docente() {}
@@ -18,8 +18,7 @@ public class Docente extends Persona {
 	Scanner N = new Scanner(System.in);
 	
 	//inizio incapsulamento
-	
-	@Override
+
 	public void setAnnoDiNascita(int annoDiNascita) {
 		//regola: minore di 1995, maggiore di 1965
 		boolean ancora = true;
@@ -36,40 +35,39 @@ public class Docente extends Persona {
 		} while(ancora);
 	}
 
-	@Override
 	public int getAnnoDiNascita() {
 		return annoDiNascita;
 	}
 	
-	public void setMateria(String materia) {
+	public void setMateria() {
 		//regola: (materie valide) italiano, inglese, storia, geografia, matematica, scienze, tecnologia, musica, arte, motoria, educazione civica, religione
 		boolean ancora = true;
+		int scelta;
 		
-		do {
-			
-			switch(materia) {
-				case "italiano":
-				case "inglese":
-				case "storia":
-				case "geografia":
-				case "matematica":
-				case "scienze":
-				case "tecnologia":
-				case "musica":
-				case "arte":
-				case "motoria":
-				case "educazione civica":
-				case "religione":	
-					this.materia = materia;
-					ancora = false;
-					break;
-				default:
-					System.out.println("Materia inesistente!");
-					System.out.println("Inserisci la materia: ");
-					materia = S.nextLine();
-			}
-				
-		} while(ancora);
+	    do {
+	        System.out.println("Scegli la materia:");
+	        System.out.println("1. italiano | 2. inglese | 3. storia | 4. geografia");
+	        System.out.println("5. matematica | 6. scienze | 7. tecnologia | 8. musica");
+	        System.out.println("9. arte | 10. motoria | 11. educazione civica | 12. religione");
+	        scelta = N.nextInt();
+
+	        switch (scelta) {
+	            case 1:  this.materia = "italiano"; ancora = false; break;
+	            case 2:  this.materia = "inglese"; ancora = false; break;
+	            case 3:  this.materia = "storia"; ancora = false; break;
+	            case 4:  this.materia = "geografia"; ancora = false; break;
+	            case 5:  this.materia = "matematica"; ancora = false; break;
+	            case 6:  this.materia = "scienze"; ancora = false; break;
+	            case 7:  this.materia = "tecnologia"; ancora = false; break;
+	            case 8:  this.materia = "musica"; ancora = false; break;
+	            case 9:  this.materia = "arte"; ancora = false; break;
+	            case 10: this.materia = "motoria"; ancora = false; break;
+	            case 11: this.materia = "educazione civica"; ancora = false; break;
+	            case 12: this.materia = "religione"; ancora = false; break;
+	            default:
+	                System.out.println("Numero inesistente! Riprova.");
+	        }
+	    } while (ancora);
 	}
 	
 	public String getMateria() {

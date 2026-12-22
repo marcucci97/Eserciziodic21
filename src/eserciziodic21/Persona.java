@@ -4,10 +4,9 @@ import java.util.Scanner;
 
 public abstract class Persona {
 	
-	public Persona (String nome, String cognome, int annoDiNascita) {
+	public Persona (String nome, String cognome) {
 		setNome(nome);
-		setCognome(cognome);
-		setAnnoDiNascita(annoDiNascita);	
+		setCognome(cognome);	
 	}
 	
 	public Persona () {}
@@ -59,12 +58,7 @@ public abstract class Persona {
 	
 	public String getCognome() {
 		return cognome;
-	}
-	
-	public abstract void setAnnoDiNascita(int annoDiNascita);
-	
-	public abstract int getAnnoDiNascita();
-	
+	}	
 	//fine incapsulamento
 	
 }
