@@ -45,7 +45,9 @@ public class ScuolaTest {
 				stud.setCognome(S.nextLine().trim());
 
 				System.out.print("Inserisci l'anno di nascita: ");
-				stud.setAnnoDiNascita(N.nextInt());
+				if (!stud.setAnnoDiNascita(N.nextInt())) {
+			        break; 
+			    }
 
 				System.out.print("Inserisci la classe (1,2,3,4,5): ");
 				stud.setClasse(N.nextInt());
@@ -68,7 +70,7 @@ public class ScuolaTest {
 			case 2:
 				Docente doc = new Docente();
 
-				System.out.print("Inserisci il nome dello docente: ");
+				System.out.print("Inserisci il nome del docente: ");
 				doc.setNome(S.nextLine().trim());
 
 				System.out.print("Inserisci il cognome: ");
@@ -105,9 +107,10 @@ public class ScuolaTest {
 			case 4:
 				
 				System.out.println();
-				System.out.println("S. Lista studenti");
-				System.out.println("D. Lista docenti");
+				System.out.println("S. Lista Studenti");
+				System.out.println("D. Lista Docenti");
 				System.out.println("C. Lista Soci Club");
+				System.out.println("T. Lista Generale");
 				System.out.println();
 				scelta2 = S.nextLine().trim().toUpperCase().charAt(0);
 
@@ -118,7 +121,7 @@ public class ScuolaTest {
 						System.out.println("Nessuno studente inserito in lista.");
 					} else {
 						for (Studente s : studenti) {
-							System.out.println("Studente " + s.getNome() + " " + s.getCognome() + " dell'anno " + s.getAnnoDiNascita() + " classe " + s.getClasse() + " sez. " + s.getSezione() + ". Matricola " + s.getMatricola() + ". Certificato medico risalente anno " + s.getAnnoRilascio() + " firmato dal Dr. " + s.getCognomeMedico()+ ".");
+							System.out.println("Studente " + s.getNome() + " " + s.getCognome() + " dell'anno " + s.getAnnoDiNascita() + " classe " + s.getClasse() +s.getSezione() + ". Matricola " + s.getMatricola() + ". Certificato anno " + s.getAnnoRilascio() + " del Dr. " + s.getCognomeMedico()+ ".");
 						}
 					}
 					break;
@@ -138,30 +141,30 @@ public class ScuolaTest {
 						System.out.println("Nessun socio inserito in lista.");
 					} else {
 						for (SocioClub c : sociClub) {
-							System.out.println("Socio " + c.getNome() + " " + c.getCognome() + "con certificato medico risalente anno " + c.getAnnoRilascio() + " firmato dal Dr. " + c.getCognomeMedico()+ ".");
+							System.out.println("Socio " + c.getNome() + " " + c.getCognome() + "con certificato anno " + c.getAnnoRilascio() + " del Dr. " + c.getCognomeMedico()+ ".");
 						}
 					}
 					break;
 				case 'T':
-					System.out.println("_____________Lista Generica_____________");
-					
+					System.out.println("_____________Lista Generale_____________");
+				
 					System.out.println("Studenti: ");
 					for (Studente s : studenti) {
-						System.out.println("Studente " + s.getNome() + " " + s.getCognome() + " dell'anno " + s.getAnnoDiNascita() + " classe " + s.getClasse() + " sez. " + s.getSezione() + ". Matricola " + s.getMatricola() + ". Certificato medico risalente anno " + s.getAnnoRilascio() + " firmato dal Dr. " + s.getCognomeMedico()+ ".");
+						System.out.println(s.getNome() + " " + s.getCognome() + " dell'anno " + s.getAnnoDiNascita() + " classe " + s.getClasse() +s.getSezione() + ". Matricola " + s.getMatricola() + ". Certificato anno " + s.getAnnoRilascio() + " del Dr. " + s.getCognomeMedico()+ ".");
 					}
 					
 					System.out.println("Docenti: ");
 					for (Docente d : docenti) {
-						System.out.println("Docente " + d.getNome() + " " + d.getCognome() + " dell'anno " + d.getAnnoDiNascita() + " insegna " + d.getMateria()+ ".");
+						System.out.println(d.getNome() + " " + d.getCognome() + " dell'anno " + d.getAnnoDiNascita() + " insegna " + d.getMateria()+ ".");
 					}
 					
 					System.out.println("Soci Club Pallavolo: ");
 					for (SocioClub c : sociClub) {
-						System.out.println("Socio " + c.getNome() + " " + c.getCognome() + "con certificato medico risalente anno " + c.getAnnoRilascio() + " firmato dal Dr. " + c.getCognomeMedico()+ ".");
+						System.out.println(c.getNome() + " " + c.getCognome() + "con certificato anno " + c.getAnnoRilascio() + " del Dr. " + c.getCognomeMedico()+ ".");
 					}
 					break;
 				default:
-					System.out.println("Scelta sottomenu non valida!");
+					System.out.println("Scelta sottomenù non valida!");
 				} // chiude (scelta2)
 				break; // fine case 4
 

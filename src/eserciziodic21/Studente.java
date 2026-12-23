@@ -31,20 +31,16 @@ public class Studente extends Persona implements Certificato {
 	
 	//inizio incapsulamento
 	
-	public void setAnnoDiNascita(int annoDiNascita) {
-		//regola: minore di 2016, maggiore di 2010
-		boolean ancora = true;
+	public boolean setAnnoDiNascita(int annoDiNascita) {
+		//regola: minore di 2022, maggiore di 2016
 		
-		do {
-			if (annoDiNascita >= 2017 && annoDiNascita <= 2022) {
-				this.annoDiNascita = annoDiNascita;
-				ancora = false;
-			} else {
-				System.out.println("Anno di nascita non valido! (MIN 2017 MAX 2022)");
-				System.out.println("Inserisci l'anno di nascita: ");
-				annoDiNascita = N.nextInt();
-			}
-		} while(ancora);
+		if (annoDiNascita >= 2016 && annoDiNascita <= 2022) {
+	        this.annoDiNascita = annoDiNascita;
+	        return true; // valido
+	    } else {
+	        System.out.println("Anno di nascita non valido! Operazione annullata.");
+	        return false; //errato - nel main mi riporterà all'inizio del do-while
+	    }
 	}
 
 	public int getAnnoDiNascita() {
@@ -104,16 +100,13 @@ public class Studente extends Persona implements Certificato {
 		//regola: 6 caratteri composta dalle ultime due cifre dell'anno di nascita, da un numero progressivo di tre cifre e dalla sezione frequentata
 		//esempio: 18088B - (18)studente del 2018, (B)iscritto in sezione B, (088)88° come numero progressivo).
 		
-		contatore++; // Aumenta di 1 per ogni nuovo studente creato
+		contatore++; // aumenta di 1 per ogni nuovo studente
 
-		// Ultime due cifre dell'anno (es. 2018 -> 18)
-		int ultimeDueCifreAnno = this.annoDiNascita % 100;
-
-		// Formatta il contatore su 3 cifre con gli zeri davanti (es. 1 -> "001", 88 -> "088")
+		// formatta il contatore su 3 cifre con gli zeri davanti (es. 1 -> "001", 88 -> "088")
 		String progressivo = String.format("%03d", contatore);
 
-		// Unisce tutto: ultime 2 cifre + 3 cifre contatore + sezione
-		this.matricola = ultimeDueCifreAnno + progressivo + this.sezione;
+		// 												ultime 2 cifre + 3 cifre contatore + sezione
+		this.matricola = Integer.toString(this.annoDiNascita).substring(2) + progressivo + this.sezione;
 	}
 	
 	
@@ -145,7 +138,7 @@ public class Studente extends Persona implements Certificato {
 
 	@Override
 	public void setCognomeMedico(String cognomeMedico) {
-		//regola : nome da controllare se è con lettere
+		//regola : nome da controllare se è con lettere normali
 		boolean ancora = true;
 		
 		do {
