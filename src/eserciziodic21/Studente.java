@@ -42,7 +42,7 @@ public class Studente extends Persona implements Certificato {
 	        return false; //errato - nel main mi riporterà all'inizio del do-while
 	    }
 	}
-
+	
 	public int getAnnoDiNascita() {
 		return annoDiNascita;
 	}

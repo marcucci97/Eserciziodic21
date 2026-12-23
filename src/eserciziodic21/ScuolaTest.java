@@ -77,7 +77,9 @@ public class ScuolaTest {
 				doc.setCognome(S.nextLine().trim());
 
 				System.out.print("Inserisci l'anno di nascita: ");
-				doc.setAnnoDiNascita(N.nextInt());
+				if (!doc.setAnnoDiNascita(N.nextInt())) {
+			        break; 
+			    }
 
 				doc.setMateria();
 

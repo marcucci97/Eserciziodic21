@@ -19,20 +19,16 @@ public class Docente extends Persona {
 	
 	//inizio incapsulamento
 
-	public void setAnnoDiNascita(int annoDiNascita) {
-		//regola: minore di 1995, maggiore di 1965
-		boolean ancora = true;
+	public boolean setAnnoDiNascita(int annoDiNascita) {
+		//regola: minore di 1995, maggiore di 1965;
 		
-		do {
-			if (annoDiNascita > 1965 && annoDiNascita < 1995) {
-				this.annoDiNascita = annoDiNascita;
-				ancora = false;
-			} else {
-				System.out.println("Anno di nascita non valido!");
-				System.out.println("Inserisci l'anno di nascita: ");
-				annoDiNascita = N.nextInt();
-			}
-		} while(ancora);
+		if (annoDiNascita >= 1965 && annoDiNascita <= 1995) {
+	        this.annoDiNascita = annoDiNascita;
+	        return true; // valido
+	    } else {
+	        System.out.println("Anno di nascita non valido! Operazione annullata.");
+	        return false; //errato - nel main mi riporterà all'inizio del do-while
+	    }
 	}
 
 	public int getAnnoDiNascita() {

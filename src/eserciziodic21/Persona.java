@@ -58,7 +58,12 @@ public abstract class Persona {
 	
 	public String getCognome() {
 		return cognome;
+		
 	}	
 	//fine incapsulamento
+	
+	public abstract boolean setAnnoDiNascita(int annoDiNascita);
+	
+	public abstract int getAnnoDiNascita();
 	
 }
